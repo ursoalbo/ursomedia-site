@@ -4,21 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>URSO Media Productions | Ολοκληρωμένη Οπτικοακουστική Παραγωγή</title>
-    <meta name="description" content="Ολοκληρωμένη full-stack οπτικοακουστική παραγωγή: σενάριο, βιντεοσκόπηση, ήχος, σκηνοθεσία, μοντάζ, κάλυψη εκδηλώσεων και live streaming.">
+    <meta name="description" content="Ολοκληρωμένη full-stack οπτικοακουστική παραγωγή στην Αθήνα: σενάριο, βιντεοσκόπηση, ήχος, σκηνοθεσία, μοντάζ, κάλυψη εκδηλώσεων και live streaming.">
+    <meta name="theme-color" content="#0f1013">
+    <link rel="canonical" href="https://ursomedia.gr/">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="URSO Media Productions">
-    <meta property="og:description" content="Ολοκληρωμένη οπτικοακουστική παραγωγή. Σενάριο, κάλυψη εκδηλώσεων, live streaming, σκηνοθεσία και post-production.">
-    <meta property="og:image" content="apple-touch-icon.png">
+    <meta property="og:site_name" content="URSO Media Productions">
+    <meta property="og:url" content="https://ursomedia.gr/">
+    <meta property="og:title" content="URSO Media Productions | Ολοκληρωμένη Οπτικοακουστική Παραγωγή">
+    <meta property="og:description" content="Ολοκληρωμένη οπτικοακουστική παραγωγή στην Αθήνα. Σενάριο, κάλυψη εκδηλώσεων, live streaming, σκηνοθεσία και post-production.">
+    <meta property="og:image" content="https://ursomedia.gr/apple-touch-icon.png">
+    <meta property="og:image:width" content="180">
+    <meta property="og:image:height" content="180">
     <meta property="og:locale" content="el_GR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="URSO Media Productions">
-    <meta name="twitter:description" content="Full-stack audiovisual production. Scripts, filming, sound, live streaming, and editing.">
+    <meta name="twitter:description" content="Full-stack audiovisual production in Athens. Scripts, filming, sound, live streaming, and editing.">
+    <meta name="twitter:image" content="https://ursomedia.gr/apple-touch-icon.png">
 
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "URSO Media Productions",
+      "url": "https://ursomedia.gr/",
+      "logo": "https://ursomedia.gr/logo-header.png",
+      "image": "https://ursomedia.gr/apple-touch-icon.png",
+      "description": "Ολοκληρωμένη full-stack οπτικοακουστική παραγωγή στην Αθήνα: σενάριο, βιντεοσκόπηση, ήχος, σκηνοθεσία, μοντάζ, κάλυψη εκδηλώσεων και live streaming.",
+      "email": "mailto:theursoalbo@gmail.com",
+      "telephone": "+306944557570",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Athens",
+        "addressCountry": "GR"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Athens"
+      },
+      "sameAs": [
+        "https://www.instagram.com/umpgr/"
+      ]
+    }
+    </script>
 
     <style>
         :root {
@@ -37,14 +70,39 @@
             padding: 0;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 16px;
+            z-index: 2000;
+            background: var(--accent-gradient);
+            color: #0f1013;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 12px;
         }
 
         .icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
@@ -104,6 +162,12 @@
             transform: rotate(-5deg) scale(1.05);
         }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
         nav ul {
             display: flex;
             list-style: none;
@@ -157,6 +221,7 @@
             max-width: 1100px;
             margin: 0 auto;
             position: relative;
+            scroll-margin-top: 72px;
         }
 
         /* Hero */
@@ -248,13 +313,14 @@
         }
 
         /* Tilted Marquee */
+        .marquee-clip {
+            overflow: hidden;
+            width: 100%;
+            padding: 36px 0;
+        }
         .marquee-wrapper {
-            width: 100vw;
-            position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw;
-            margin-right: -50vw;
+            width: 106%;
+            margin-left: -3%;
             overflow: hidden;
             padding: 35px 0;
             background: #131519;
@@ -270,13 +336,16 @@
             width: max-content;
             gap: 70px;
             animation: scroll 35s linear infinite;
+            will-change: transform;
         }
         .marquee-wrapper.paused .marquee-content { animation-play-state: paused; }
 
         .marquee-content svg {
-            font-size: 2.3rem;
-            width: 2.3rem; height: 2.3rem;
-            color: rgba(255, 255, 255, 0.12);
+            width: 2.3rem;
+            height: 2.3rem;
+            flex-shrink: 0;
+            fill: currentColor;
+            color: rgba(255, 255, 255, 0.14);
             transition: color 0.3s, transform 0.3s;
         }
 
@@ -324,6 +393,10 @@
             transform: translateY(0);
         }
 
+        .subsection-title {
+            margin-top: 110px;
+        }
+
         /* Services Grid */
         .grid {
             display: grid;
@@ -332,9 +405,7 @@
         }
 
         .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            background: rgba(28, 31, 36, 0.88);
             padding: 40px 30px;
             border-radius: 16px;
             border: 1px solid var(--border-color);
@@ -406,12 +477,18 @@
             margin-top: 8px;
         }
 
-        /* Process strip (#9) */
+        /* Process strip */
         .process-strip {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(5, 1fr);
             gap: 20px;
-            counter-reset: step;
+            margin-top: 60px;
+        }
+        @media (max-width: 1024px) {
+            .process-strip {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 32px 20px;
+            }
         }
         .step-card {
             position: relative;
@@ -666,55 +743,65 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            #hero h1 { font-size: 2.4rem; }
-            #hero p { font-size: 1.1rem; }
-            #hero { min-height: 78vh; }
+            .logo { font-size: 0.88rem; letter-spacing: 0.5px; gap: 8px; }
+            .logo img { height: 36px; }
+            #hero h1 { font-size: 2.35rem; }
+            #hero p { font-size: 1.08rem; }
+            #hero { min-height: 78vh; padding-top: 120px; }
             nav ul { display: none; }
             .mobile-contact-bar { display: flex; gap: 10px; }
             body { padding-bottom: 66px; }
             .direct-actions { flex-direction: column; align-items: center; }
             .action-card { width: 100%; max-width: 340px; }
+            .marquee-clip { padding: 24px 0; }
             .marquee-wrapper { transform: rotate(-1.5deg); padding: 25px 0; }
             .marquee-content { gap: 45px; }
-            .marquee-content svg { width: 1.7rem; height: 1.7rem; font-size: 1.7rem; }
+            .marquee-content svg { width: 1.75rem; height: 1.75rem; }
             section { padding: 80px 20px 60px 20px; }
             .section-title { font-size: 2rem; }
+            .subsection-title { margin-top: 80px; }
         }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Μετάβαση στο περιεχόμενο</a>
 
-    <div class="bg-glow"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
 
     <header>
         <div class="nav-container">
             <a href="#hero" class="logo">
-                <img src="logo-header.png" alt="UMP Logo" width="119" height="119">
+                <img src="logo-header.png" alt="URSO Media Productions logo" width="119" height="119" decoding="async" fetchpriority="high">
                 <span>URSO MEDIA PRODUCTIONS</span>
             </a>
-            <nav>
-                <ul>
-                    <li><a href="#services" data-nav="services" data-i18n="nav_services">Τι Κάνουμε</a></li>
-                    <li><a href="#about" data-nav="about" data-i18n="nav_about">Ποιοι Είμαστε</a></li>
-                    <li><a href="#contact" data-nav="contact" data-i18n="nav_contact">Επικοινωνία</a></li>
-                    <li><button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">EN</button></li>
-                </ul>
-            </nav>
+            <div class="nav-right">
+                <nav aria-label="Primary navigation">
+                    <ul>
+                        <li><a href="#services" data-nav="services" data-i18n="nav_services">Τι Κάνουμε</a></li>
+                        <li><a href="#about" data-nav="about" data-i18n="nav_about">Ποιοι Είμαστε</a></li>
+                        <li><a href="#contact" data-nav="contact" data-i18n="nav_contact">Επικοινωνία</a></li>
+                    </ul>
+                </nav>
+                <button class="lang-btn" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language to English">EN</button>
+            </div>
         </div>
     </header>
 
+    <main id="main-content">
     <section id="hero">
-        <div class="hero-bg">
+        <div class="hero-bg" aria-hidden="true">
             <div class="hero-orb orb-1"></div>
             <div class="hero-orb orb-2"></div>
         </div>
         <h1 data-i18n="hero_h1">Ολοκληρωμένες Υπηρεσίες Οπτικοακουστικής Παραγωγής.</h1>
         <p data-i18n="hero_p">Αναλαμβάνουμε κάθε στάδιο παραγωγής. Από τη σύλληψη της ιδέας, το σενάριο και τη σκηνοθεσία, μέχρι την κάλυψη της εκδήλωσης, το μοντάζ και τον σχεδιασμό ήχου.</p>
-        <a href="#contact" class="btn"><span data-i18n="hero_btn">Ξεκινήστε Εδώ</span> <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn"><span data-i18n="hero_btn">Ξεκινήστε Εδώ</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </section>
 
-    <div class="marquee-wrapper" id="marqueeWrapper">
-        <div class="marquee-content" id="marqueeContent"></div>
+    <div class="marquee-clip">
+        <div class="marquee-wrapper" id="marqueeWrapper" role="region" aria-label="Supported social platforms">
+            <div class="marquee-content" id="marqueeContent"></div>
+        </div>
     </div>
 
     <section id="services">
@@ -743,8 +830,8 @@
             </div>
         </div>
 
-        <h2 class="section-title reveal" style="margin-top: 110px;" data-i18n="process_title">Η Διαδικασία</h2>
-        <div class="process-strip" style="margin-top: 60px;">
+        <h2 class="section-title subsection-title reveal" data-i18n="process_title">Η Διαδικασία</h2>
+        <div class="process-strip">
             <div class="step-card reveal">
                 <div class="step-num">1</div>
                 <h4 data-i18n="step1_h">Pre-Production</h4>
@@ -790,7 +877,7 @@
                 <div class="stat-label" data-i18n="stat_views">Προβολές</div>
             </div>
             <div class="stat-block reveal">
-                <div class="stat-number" data-count="50" data-suffix="+">0</div>
+                <div class="stat-number" data-count="50" data-suffix="+">0+</div>
                 <div class="stat-label" data-i18n="stat_platforms">Live Παραγωγές</div>
             </div>
         </div>
@@ -800,7 +887,7 @@
         <h2 class="section-title reveal" data-i18n="testi_title">Τι Λένε για Εμάς</h2>
         <div class="testimonials-grid">
             <div class="testimonial-card reveal">
-                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
                 <p class="testimonial-text" data-i18n="testi1_text">«Το εταιρικό μας βίντεο παραδόθηκε στην ώρα του. Η διαδικασία από το σενάριο μέχρι το τελικό μοντάζ κύλησε χωρίς κανένα πρόβλημα.»</p>
                 <div class="testimonial-author">
                     <div class="testimonial-avatar">ΓΠ</div>
@@ -811,7 +898,7 @@
                 </div>
             </div>
             <div class="testimonial-card reveal">
-                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
                 <p class="testimonial-text" data-i18n="testi2_text">«Η τεχνική κάλυψη και το live streaming στην εταιρική μας εκδήλωση ήταν άψογα. Εξαιρετική ποιότητα ήχου, άμεση διαχείριση φωτισμού και το τελικό υλικό παραδόθηκε άμεσα.»</p>
                 <div class="testimonial-author">
                     <div class="testimonial-avatar">ΜΚ</div>
@@ -822,7 +909,7 @@
                 </div>
             </div>
             <div class="testimonial-card reveal">
-                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
                 <p class="testimonial-text" data-i18n="testi3_text">«Αυτό που εκτιμήσαμε περισσότερο είναι η προσοχή στη λεπτομέρεια. Το sound design ανέβασε επίπεδο την παραγωγή μας.»</p>
                 <div class="testimonial-author">
                     <div class="testimonial-avatar">ΔΒ</div>
@@ -839,24 +926,24 @@
         <h2 class="section-title reveal" data-i18n="faq_title">Συχνές Ερωτήσεις</h2>
         <div class="faq-list">
             <div class="faq-item reveal">
-                <button class="faq-q"><span data-i18n="faq1_q">Πόσο κοστίζει μια παραγωγή;</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-                <div class="faq-a"><div class="faq-a-inner" data-i18n="faq1_a">Το κόστος διαμορφώνεται βάσει των απαιτήσεων του κάθε project. Εξαρτάται από τον εξοπλισμό, την ενοικίαση χώρων, τις ημέρες γυρισμάτων και τις ανάγκες του post-production. Επικοινωνήστε μαζί μας για ακριβή προσφορά.</div></div>
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1"><span data-i18n="faq1_q">Πόσο κοστίζει μια παραγωγή;</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div class="faq-a" id="faq-a-1" role="region"><div class="faq-a-inner" data-i18n="faq1_a">Το κόστος διαμορφώνεται βάσει των απαιτήσεων του κάθε project. Εξαρτάται από τον εξοπλισμό, την ενοικίαση χώρων, τις ημέρες γυρισμάτων και τις ανάγκες του post-production. Επικοινωνήστε μαζί μας για ακριβή προσφορά.</div></div>
             </div>
             <div class="faq-item reveal">
-                <button class="faq-q"><span data-i18n="faq2_q">Σε ποιες περιοχές δραστηριοποιείστε;</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-                <div class="faq-a"><div class="faq-a-inner" data-i18n="faq2_a">Δραστηριοποιούμαστε στην Αθήνα, αναλαμβάνοντας την τεχνική κάλυψη σε εκθεσιακούς χώρους, εταιρικά γραφεία ή εξωτερικά venues.</div></div>
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2"><span data-i18n="faq2_q">Σε ποιες περιοχές δραστηριοποιείστε;</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div class="faq-a" id="faq-a-2" role="region"><div class="faq-a-inner" data-i18n="faq2_a">Δραστηριοποιούμαστε στην Αθήνα, αναλαμβάνοντας την τεχνική κάλυψη σε εκθεσιακούς χώρους, εταιρικά γραφεία ή εξωτερικά venues.</div></div>
             </div>
             <div class="faq-item reveal">
-                <button class="faq-q"><span data-i18n="faq3_q">Αναλαμβάνετε μόνο τη βιντεοσκόπηση;</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-                <div class="faq-a"><div class="faq-a-inner" data-i18n="faq3_a">Καλύπτουμε όλο το φάσμα (full-stack). Από ένα απλό promo βίντεο μέχρι πολυκάμερη κάλυψη εκδηλώσεων με ζωντανή σκηνοθεσία, live streaming σε όλες τις πλατφόρμες, σχεδιασμό φωτισμού και τελικό μοντάζ.</div></div>
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3"><span data-i18n="faq3_q">Αναλαμβάνετε μόνο τη βιντεοσκόπηση;</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div class="faq-a" id="faq-a-3" role="region"><div class="faq-a-inner" data-i18n="faq3_a">Καλύπτουμε όλο το φάσμα (full-stack). Από ένα απλό promo βίντεο μέχρι πολυκάμερη κάλυψη εκδηλώσεων με ζωντανή σκηνοθεσία, live streaming σε όλες τις πλατφόρμες, σχεδιασμό φωτισμού και τελικό μοντάζ.</div></div>
             </div>
             <div class="faq-item reveal">
-                <button class="faq-q"><span data-i18n="faq4_q">Διαθέτετε τον απαραίτητο εξοπλισμό;</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-                <div class="faq-a"><div class="faq-a-inner" data-i18n="faq4_a">Ναι. Διαθέτουμε επαγγελματικές κάμερες, ασύρματα συστήματα ήχου, φώτα και εργαλεία μοντάζ για να καλύψουμε πλήρως τις ανάγκες του set.</div></div>
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4"><span data-i18n="faq4_q">Διαθέτετε τον απαραίτητο εξοπλισμό;</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div class="faq-a" id="faq-a-4" role="region"><div class="faq-a-inner" data-i18n="faq4_a">Ναι. Διαθέτουμε επαγγελματικές κάμερες, ασύρματα συστήματα ήχου, φώτα και εργαλεία μοντάζ για να καλύψουμε πλήρως τις ανάγκες του set.</div></div>
             </div>
             <div class="faq-item reveal">
-                <button class="faq-q"><span data-i18n="faq5_q">Πόσος χρόνος χρειάζεται για την παράδοση;</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-                <div class="faq-a"><div class="faq-a-inner" data-i18n="faq5_a">Ο χρόνος παράδοσης καθορίζεται στο στάδιο του pre-production. Εξαρτάται από τον όγκο του υλικού και την πολυπλοκότητα του video editing και του color grading.</div></div>
+                <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5"><span data-i18n="faq5_q">Πόσος χρόνος χρειάζεται για την παράδοση;</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div class="faq-a" id="faq-a-5" role="region"><div class="faq-a-inner" data-i18n="faq5_a">Ο χρόνος παράδοσης καθορίζεται στο στάδιο του pre-production. Εξαρτάται από τον όγκο του υλικού και την πολυπλοκότητα του video editing και του color grading.</div></div>
             </div>
         </div>
     </section>
@@ -876,29 +963,30 @@
                         <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         <span>+30 694 455 7570</span>
                     </a>
-                    <a href="https://wa.me/306944557570" target="_blank" rel="noopener" class="action-card whatsapp reveal">
-                        <svg class="icon brands" viewBox="0 0 24 24"><path fill="#25d366" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <a href="https://wa.me/306944557570" target="_blank" rel="noopener noreferrer" class="action-card whatsapp reveal">
+                        <svg class="icon brands" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         <span>WhatsApp</span>
                     </a>
-                    <a href="https://www.instagram.com/umpgr/" target="_blank" rel="noopener" class="action-card reveal">
-                        <svg class="icon brands" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    <a href="https://www.instagram.com/umpgr/" target="_blank" rel="noopener noreferrer" class="action-card reveal">
+                        <svg class="icon brands" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                         <span>@umpgr</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <footer>
         <div class="footer-social">
-            <a href="https://www.instagram.com/umpgr/" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg class="icon brands" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <a href="https://www.instagram.com/umpgr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="icon brands" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
             <a href="mailto:theursoalbo@gmail.com" aria-label="Email">
-                <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             </a>
             <a href="tel:+306944557570" aria-label="Phone">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </a>
         </div>
         <p>&copy; <span id="year">2026</span> URSO Media Productions. <span data-i18n="footer_rights">All rights reserved.</span></p>
@@ -906,7 +994,7 @@
 
     <div class="mobile-contact-bar">
         <a href="#contact" class="primary-link"><span data-i18n="mobile_cta">Επικοινωνία</span></a>
-        <a href="https://wa.me/306944557570" target="_blank" rel="noopener" class="secondary-link">WhatsApp</a>
+        <a href="https://wa.me/306944557570" target="_blank" rel="noopener noreferrer" class="secondary-link">WhatsApp</a>
     </div>
 
     <script>
@@ -926,38 +1014,46 @@
             ['Twitch', 'M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z'],
             ['Reddit', 'M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-6.994 4.87-3.865 0-6.994-2.176-6.994-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12.3c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z'],
             ['Discord', 'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z'],
-            ['Vimeo', 'M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881L5.3228 11.465C4.6035 8.878 3.8345 7.584 3.0155 7.584c-.179 0-.806.378-1.8805 1.132L0 7.197c1.1855-1.0439 2.351-2.0839 3.5005-3.1279C5.0795 2.7012 6.2665 1.9853 7.0555 1.9103c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.793 4.789.977 5.5069.542 2.466 1.136 3.699 1.776 3.699.501 0 1.296-1.007 2.337-2.994 1.04-1.987 1.596-3.499 1.67-4.5503.15-1.72-.498-2.581-1.914-2.581-.68 0-1.4.156-2.115.467 1.406-4.603 4.09-6.8395 8.055-6.7105 2.939.0865 4.325 1.9935 4.187 5.7315z'],
-            ['Instagram', ''], 
-            ['TikTok', ''],
-            ['YouTube', '']
+            ['Vimeo', 'M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881L5.3228 11.465C4.6035 8.878 3.8345 7.584 3.0155 7.584c-.179 0-.806.378-1.8805 1.132L0 7.197c1.1855-1.0439 2.351-2.0839 3.5005-3.1279C5.0795 2.7012 6.2665 1.9853 7.0555 1.9103c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.793 4.789.977 5.5069.542 2.466 1.136 3.699 1.776 3.699.501 0 1.296-1.007 2.337-2.994 1.04-1.987 1.596-3.499 1.67-4.5503.15-1.72-.498-2.581-1.914-2.581-.68 0-1.4.156-2.115.467 1.406-4.603 4.09-6.8395 8.055-6.7105 2.939.0865 4.325 1.9935 4.187 5.7315z']
         ];
 
         const marqueeContent = document.getElementById('marqueeContent');
         function buildMarquee() {
-            marqueeContent.innerHTML = '';
-            const unique = BRAND_ICONS.filter(([name, d]) => d);
+            const frag = document.createDocumentFragment();
             for (let rep = 0; rep < 2; rep++) {
-                unique.forEach(([name, d]) => {
+                BRAND_ICONS.forEach(([name, d]) => {
                     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    svg.setAttribute('viewBox', '0 0 24 24');
+                    if (rep === 0) {
+                        svg.setAttribute('aria-label', name);
+                        svg.setAttribute('role', 'img');
+                    } else {
+                        svg.setAttribute('aria-hidden', 'true');
+                    }
                     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     path.setAttribute('d', d);
                     svg.appendChild(path);
-                    svg.setAttribute('aria-label', name);
-                    svg.setAttribute('role', 'img');
-                    marqueeContent.appendChild(svg);
+                    frag.appendChild(svg);
                 });
             }
+            marqueeContent.replaceChildren(frag);
         }
         buildMarquee();
 
-        // Pause marquee when not near viewport (#6)
+        // Pause marquee when not near viewport
         const marqueeWrapper = document.getElementById('marqueeWrapper');
         new IntersectionObserver((entries) => {
             entries.forEach(e => marqueeWrapper.classList.toggle('paused', !e.isIntersecting));
         }, { rootMargin: '100px' }).observe(marqueeWrapper);
 
         // ---- i18n ----
-        let currentLang = localStorage.getItem('umpLang') || 'el';
+        function getSavedLang() {
+            try { return localStorage.getItem('umpLang') || 'el'; } catch { return 'el'; }
+        }
+        function saveLang(lang) {
+            try { localStorage.setItem('umpLang', lang); } catch {}
+        }
+        let currentLang = getSavedLang();
 
         const I18N = {
             en: {
@@ -1043,8 +1139,10 @@
                 document.title = I18N.en.title;
                 document.querySelector('meta[name="description"]').setAttribute('content', I18N.en.meta_desc);
             }
-            document.getElementById('langBtn').textContent = lang === 'el' ? 'EN' : 'EL';
-            localStorage.setItem('umpLang', lang);
+            const langBtn = document.getElementById('langBtn');
+            langBtn.textContent = lang === 'el' ? 'EN' : 'EL';
+            langBtn.setAttribute('aria-label', lang === 'el' ? 'Switch language to English' : 'Αλλαγή γλώσσας σε Ελληνικά');
+            saveLang(lang);
             currentLang = lang;
         }
 
@@ -1083,7 +1181,7 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
         sections.forEach(id => { const s = document.getElementById(id); if (s) navObserver.observe(s); });
 
-        // ---- FAQ accordion (#10) ----
+        // ---- FAQ accordion ----
         document.querySelectorAll('.faq-q').forEach(btn => {
             btn.addEventListener('click', () => {
                 const item = btn.parentElement;
@@ -1092,23 +1190,36 @@
 
                 document.querySelectorAll('.faq-item.open').forEach(other => {
                     other.classList.remove('open');
+                    other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
                     other.querySelector('.faq-a').style.maxHeight = null;
                 });
 
                 if (!isOpen) {
                     item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
                     answer.style.maxHeight = answer.scrollHeight + 'px';
                 }
             });
         });
 
-        // ---- Animated stats counters (#18) ----
+        window.addEventListener('resize', () => {
+            const openAnswer = document.querySelector('.faq-item.open .faq-a');
+            if (openAnswer) openAnswer.style.maxHeight = openAnswer.scrollHeight + 'px';
+        }, { passive: true });
+
+        // ---- Animated stats counters ----
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const statObserver = new IntersectionObserver((entries) => {
             entries.forEach(e => {
                 if (!e.isIntersecting) return;
                 const el = e.target;
                 const target = parseInt(el.dataset.count, 10);
                 const suffix = el.dataset.suffix || '';
+                if (prefersReducedMotion) {
+                    el.textContent = target + suffix;
+                    statObserver.unobserve(el);
+                    return;
+                }
                 const durMs = 1600;
                 const start = performance.now();
                 function tick(now) {
