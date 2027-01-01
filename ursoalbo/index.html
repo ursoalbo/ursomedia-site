@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urso Albo (@ursoalbo) | Links</title>
+  <meta name="description" content="ΕΛΑ ΠΟΥ ΕΙΣΑΙ! Όλα τα links του Urso Albo — YouTube, Twitch, Instagram, TikTok, Facebook & επικοινωνία." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://ursomedia.gr/ursoalbo/" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="URSO Media Productions" />
+  <meta property="og:url" content="https://ursomedia.gr/ursoalbo/" />
+  <meta property="og:title" content="Urso Albo (@ursoalbo)" />
+  <meta property="og:description" content="ΕΛΑ ΠΟΥ ΕΙΣΑΙ! Όλα τα links σε ένα μέρος." />
+  <meta property="og:image" content="https://cdn.beacons.ai/user_content/G7GOj4k37da95nMt3Lm7ac8GCFu2/profile_ursoalbo.png?q=1725059124.8948088" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon-64.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --g: #00ffc2;
+      --bg: #000000;
+      --panel: #071311;
+      --ink: #ffffff;
+      --muted: #b6cbc5;
+      --line: rgba(183, 255, 223, 0.20);
+      --line-strong: rgba(0, 255, 194, 0.52);
+      --inset: clamp(18px, 4.4vw, 56px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      color-scheme: dark;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 255, 194, 0.28); }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Atmospheric Emerald-Obsidian backdrop */
+    .atmosphere {
+      position: fixed;
+      inset: -4%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(48% 44% at 50% 48%, rgba(0, 255, 194, 0.20) 0%, rgba(1, 115, 95, 0.14) 28%, rgba(1, 44, 39, 0.20) 56%, rgba(0, 0, 0, 0) 78%),
+        radial-gradient(70% 35% at 50% 96%, rgba(0, 255, 194, 0.12) 0%, rgba(1, 38, 33, 0.20) 40%, rgba(0, 0, 0, 0) 76%),
+        #000;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Volumetric rays behind centerpiece */
+    .rays {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background: repeating-conic-gradient(
+        from 200deg at 50% 46%,
+        rgba(0, 255, 194, 0.16) 0deg 6deg,
+        transparent 6deg 22deg
+      );
+      mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.9) 0%, transparent 62%);
+      -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.9) 0%, transparent 62%);
+    }
+
+    /* Three.js WebGL Stage */
+    #stage3d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Floating sharp label tag on 3D hover */
+    .hover-tag {
+      position: fixed;
+      z-index: 12;
+      pointer-events: none;
+      background: rgba(5, 22, 18, 0.94);
+      border: 1px solid rgba(183, 255, 223, 0.24);
+      border-bottom: 2px solid var(--g);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transform: translate(-50%, -130%);
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .hover-tag.visible { opacity: 1; }
+    .hover-tag .tag-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--g);
+      margin-top: 1px;
+    }
+
+    /* Header (editorial minimalist) */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(18px, 3.2vh, 32px) var(--inset);
+      pointer-events: none;
+    }
+
+    .header > * { pointer-events: auto; }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: clamp(16px, 1.35vw, 20px);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+    }
+
+    .wordmark .slash {
+      color: var(--g);
+      font-weight: 700;
+      margin-right: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 26px);
+    }
+
+    .txt-btn {
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .txt-btn:hover { color: var(--g); }
+
+    .txt-btn.underlined {
+      text-decoration: underline solid var(--g) 0.11em;
+      text-underline-offset: 0.38em;
+    }
+
+    /* Hero Title */
+    .hero-copy {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      width: min(92vw, 760px);
+      margin: clamp(74px, 10vh, 104px) auto 26px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      color: var(--ink);
+      text-decoration: underline solid var(--g) 0.1em;
+      text-underline-offset: 0.36em;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      transition: color 0.18s ease;
+    }
+    .email-link:hover { color: var(--g); }
+
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      padding: 2px;
+      border: 1px solid var(--g);
+      background: #020c0a;
+      box-shadow: 0 0 28px rgba(0, 255, 194, 0.22);
+      overflow: hidden;
+      border-radius: 50%;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7.6vw, 5.4rem);
+      font-weight: 500;
+      letter-spacing: -0.058em;
+      line-height: 0.88;
+      color: var(--ink);
+    }
+
+    .hero-name .dot {
+      color: var(--g);
+      text-shadow: 0 0 0.22em rgba(0, 255, 194, 0.5);
+    }
+
+    .hero-bio {
+      margin-top: 12px;
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Interactive 2D Links */
+    .links-stage {
+      position: relative;
+      z-index: 6;
+      width: min(92vw, 760px);
+      margin: 0 auto 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body[data-layout="editorial"] .links-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 640px;
+    }
+
+    body[data-layout="grid"] .links-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 680px;
+    }
+
+    body[data-layout="stack"] .links-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+    }
+
+    /* Sharp Editorial Link Item */
+    .nk-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: rgba(6, 17, 15, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nk-link:hover {
+      border-color: var(--g);
+      background: rgba(9, 28, 24, 0.92);
+      transform: translateY(-2px);
+    }
+
+    .nk-link.featured {
+      border-color: rgba(0, 255, 194, 0.55);
+      background: linear-gradient(120deg, rgba(0, 255, 194, 0.14), rgba(6, 17, 15, 0.90) 65%);
+    }
+
+    /* True 2-column Bento tile cards (distinct from Stack even on mobile) */
+    body[data-layout="grid"] .nk-link {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 118px;
+      padding: 15px 14px;
+      gap: 12px;
+      border-top: 2px solid var(--link-accent, var(--g));
+    }
+    body[data-layout="grid"] .nk-link .nk-arrow {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      font-size: 14px;
+    }
+    body[data-layout="grid"] .nk-link .nk-body {
+      width: 100%;
+    }
+    body[data-layout="grid"] .nk-link .nk-title {
+      font-size: 14.5px;
+      line-height: 1.2;
+    }
+    body[data-layout="grid"] .nk-link.featured {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      min-height: 82px;
+      padding: 16px 18px;
+      border-top: 1px solid rgba(0, 255, 194, 0.55);
+      border-left: 3px solid var(--g);
+    }
+    body[data-layout="grid"] .nk-link.featured .nk-arrow {
+      position: static;
+    }
+
+    body[data-layout="editorial"] .nk-link {
+      background: rgba(0, 0, 0, 0.35);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 8px;
+    }
+    body[data-layout="editorial"] .nk-link:hover {
+      background: rgba(0, 255, 194, 0.05);
+      border-bottom-color: var(--g);
+      transform: translateX(6px);
+    }
+    body[data-layout="editorial"] .nk-link .nk-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .nk-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--link-accent, var(--g));
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .nk-icon svg { width: 19px; height: 19px; }
+
+    .nk-body { flex: 1; min-width: 0; }
+    .nk-title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    .nk-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .nk-link.featured .nk-sub { color: var(--g); }
+
+    .nk-arrow {
+      color: var(--muted);
+      font-size: 16px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .nk-link:hover .nk-arrow {
+      transform: translate(4px, 0);
+      color: var(--g);
+    }
+
+    /* Minimal Footer Bar */
+    .footer {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--inset) clamp(20px, 3.2vh, 32px);
+      text-align: center;
+    }
+
+    .footer-left {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .footer-left .ast { color: var(--g); margin-right: 4px; }
+    .footer-left a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    .footer-left a:hover { color: var(--g); }
+
+    /* Slide-up All Links Drawer (for Stage mode & quick access) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(1, 5, 6, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(100%, 540px);
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: #07110f;
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--g);
+      padding: 24px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .drawer-head h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+    }
+    .drawer-head h2 span { color: var(--g); }
+
+    .drawer-list { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: var(--inset);
+      z-index: 50;
+      background: #071b17;
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--g);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .stage-hint {
+      position: fixed;
+      bottom: clamp(68px, 10vh, 92px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(182, 203, 197, 0.65);
+      pointer-events: none;
+      white-space: nowrap;
+      display: none;
+    }
+    body[data-layout="stage"] .stage-hint { display: block; }
+  </style>
+</head>
+<body data-layout="grid">
+  <div class="atmosphere" id="atmosphere"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <canvas id="stage3d" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="wordmark" href="https://ursomedia.gr/" id="wordmark">
+      <span class="slash">/</span><span>urso.albo</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="txt-btn underlined" id="shareBtn">Share</button>
+    </div>
+  </header>
+
+  <section class="hero-copy" id="heroCopy">
+    <div class="avatar-ring">
+      <img id="avatarImg" alt="Urso Albo" src="https://cdn.beacons.ai/user_content/G7GOj4k37da95nMt3Lm7ac8GCFu2/profile_ursoalbo.png?q=1725059124.8948088" />
+    </div>
+    <h1 class="hero-name"><span id="profileName">Urso Albo</span><span class="dot">.</span></h1>
+    <p class="hero-bio" id="profileBio">ΕΛΑ ΠΟΥ ΕΙΣΑΙ!</p>
+    <a class="email-link" id="emailDirect" href="mailto:info@ursomedia.gr">info@ursomedia.gr</a>
+  </section>
+
+  <main class="links-stage" id="linksStage" aria-label="Links"></main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span class="ast">*</span><span id="profileHandle">@ursoalbo</span> · <a id="footerLink" href="https://ursomedia.gr/">ursomedia.gr</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const FALLBACK_DATA = {
+      layout: "grid",
+      accent: "#00ffc2",
+      counterNamespace: "ursoalbo-ursomedia",
+      profile: {
+        name: "Urso Albo",
+        handle: "@ursoalbo",
+        bio: "ΕΛΑ ΠΟΥ ΕΙΣΑΙ!",
+        avatar: "https://cdn.beacons.ai/user_content/G7GOj4k37da95nMt3Lm7ac8GCFu2/profile_ursoalbo.png?q=1725059124.8948088",
+        footerText: "ursomedia.gr",
+        footerUrl: "https://ursomedia.gr/"
+      },
+      socials: [
+        { id: "soc-email", platform: "email", label: "Email", url: "mailto:info@ursomedia.gr" },
+        { id: "soc-ig", platform: "instagram", label: "Instagram", url: "https://www.instagram.com/urso_albo/" },
+        { id: "soc-tt", platform: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@urso_albo" }
+      ],
+      links: [
+        { id: "lnk-logitech", title: "Δες όλη τη σειρά MX της Logitech", subtitle: "Featured · Public.gr", url: "https://www.public.gr/search?bucketId=logitech-mx-offers&facetFilters=%5B%5B%22seller:Public%22%5D%5D&ob=bestSeller", icon: "logitech", color: "#00d4ff", featured: true, enabled: true },
+        { id: "lnk-youtube", title: "YouTube", subtitle: "@urso_albo", url: "https://www.youtube.com/@urso_albo", icon: "youtube", color: "#ff3b5c", featured: false, enabled: true },
+        { id: "lnk-twitch", title: "Twitch", subtitle: "Live streams", url: "https://www.twitch.tv/urso_albo", icon: "twitch", color: "#a970ff", featured: false, enabled: true },
+        { id: "lnk-facebook", title: "Facebook", subtitle: "ursoalb0", url: "https://www.facebook.com/ursoalb0", icon: "facebook", color: "#4f9dff", featured: false, enabled: true },
+        { id: "lnk-instagram", title: "Instagram", subtitle: "@urso_albo", url: "https://www.instagram.com/urso_albo/", icon: "instagram", color: "#ff5ea2", featured: false, enabled: true },
+        { id: "lnk-tiktok", title: "TikTok", subtitle: "@urso_albo", url: "https://www.tiktok.com/@urso_albo", icon: "tiktok", color: "#25f4ee", featured: false, enabled: true },
+        { id: "lnk-email", title: "E-Mail", subtitle: "info@ursomedia.gr", url: "mailto:info@ursomedia.gr", icon: "email", color: "#00ffc2", featured: false, enabled: true }
+      ]
+    };
+
+    const ICONS_SVG = {
+      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z"/></svg>`,
+      twitch: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.57 4.71h1.72v5.15h-1.72V4.71zm4.72 0H18v5.15h-1.71V4.71zM6 0 1.71 4.29v15.42h5.15V24l4.28-4.29h3.43L22.29 12V0H6zm14.57 11.14-3.43 3.43h-3.43l-3 3v-3H6.86V1.71h13.71v9.43z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692V11.08h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24h-1.918c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .59.044.86.126V9.41a6.34 6.34 0 0 0-.86-.06A6.33 6.33 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.82 4.49 6.3 6.3 0 0 0 1.86-4.49V8.76a8.18 8.18 0 0 0 4.77 1.52V6.83a4.86 4.86 0 0 1-1-.14z"/></svg>`,
+      email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 7-10 6L2 7"/></svg>`,
+      logitech: `<span style="letter-spacing:-0.05em;font-weight:700">MX</span>`,
+      globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
+    };
+
+    const ICON_GLYPHS = {
+      logitech: "MX",
+      youtube: "▶",
+      twitch: "⏣",
+      facebook: "f",
+      instagram: "◎",
+      tiktok: "♪",
+      email: "✉",
+      globe: "⊕",
+      link: "↗"
+    };
+
+    let currentData = FALLBACK_DATA;
+
+    function safeUrl(url) {
+      const t = String(url || "").trim();
+      return /^(https?:|mailto:|tel:|\/|\.)/i.test(t) ? t : "#";
+    }
+
+    function trackClick(linkId) {
+      if (!linkId) return;
+      // 1. Instant local backup count (works offline & in preview)
+      try {
+        const counts = JSON.parse(localStorage.getItem("ursoClickCounts") || "{}");
+        counts[linkId] = (counts[linkId] || 0) + 1;
+        localStorage.setItem("ursoClickCounts", JSON.stringify(counts));
+      } catch {}
+      // 2. Remote aggregate count (CounterAPI v1 — zero backend)
+      const ns = (currentData.counterNamespace || "ursoalbo-ursomedia").replace(/[^a-z0-9_-]/gi, "");
+      const key = String(linkId).replace(/[^a-z0-9_-]/gi, "");
+      if (ns && key) {
+        const url = `https://api.counterapi.dev/v1/${ns}/${key}/up`;
+        try {
+          if (navigator.sendBeacon) navigator.sendBeacon(url);
+          else fetch(url, { mode: "no-cors", keepalive: true }).catch(() => {});
+        } catch {}
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function buildLinkElement(lnk) {
+      const a = document.createElement("a");
+      a.className = "nk-link" + (lnk.featured ? " featured" : "");
+      a.href = safeUrl(lnk.url);
+      a.style.setProperty("--link-accent", lnk.color || "#00ffc2");
+      if (!a.href.startsWith("mailto:")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.addEventListener("click", () => trackClick(lnk.id));
+
+      const iconBox = document.createElement("div");
+      iconBox.className = "nk-icon";
+      iconBox.innerHTML = ICONS_SVG[(lnk.icon || "link").toLowerCase()] || ICONS_SVG.link;
+
+      const body = document.createElement("div");
+      body.className = "nk-body";
+      const title = document.createElement("div");
+      title.className = "nk-title";
+      title.textContent = lnk.title || "Untitled";
+      body.appendChild(title);
+      if (lnk.subtitle) {
+        const sub = document.createElement("div");
+        sub.className = "nk-sub";
+        sub.textContent = lnk.subtitle;
+        body.appendChild(sub);
+      }
+
+      const arr = document.createElement("div");
+      arr.className = "nk-arrow";
+      arr.textContent = "→";
+
+      a.append(iconBox, body, arr);
+      return a;
+    }
+
+    // ---- THREE.JS INTERACTIVE MOVING ICONS STAGE ----
+    const canvas = document.getElementById("stage3d");
+    const hoverTag = document.getElementById("hoverTag");
+    const hoverTagTitle = document.getElementById("hoverTagTitle");
+    const hoverTagSub = document.getElementById("hoverTagSub");
+    const atmosphere = document.getElementById("atmosphere");
+
+    let renderer, scene, camera, iconsGroup, centerMonument, particles;
+    let iconMeshes = [];
+    const pointer = new THREE.Vector2(99, 99);
+    const pointerPx = { x: 0, y: 0 };
+    const mouseNorm = { x: 0, y: 0 };
+    const raycaster = new THREE.Raycaster();
+    let hoveredMesh = null;
+    let dragOffset = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+
+    function makeIconTexture(iconKey, accentHex, label) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+
+      // Obsidian metallic tile base
+      const grad = ctx.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, "#0d2621");
+      grad.addColorStop(0.55, "#05100e");
+      grad.addColorStop(1, "#020706");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Subtle inner glow
+      const rg = ctx.createRadialGradient(128, 128, 14, 128, 128, 130);
+      rg.addColorStop(0, accentHex + "44");
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Crisp border
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(10, 10, 236, 236);
+
+      // Draw crisp brand glyph / icon
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = accentHex;
+      ctx.shadowBlur = 18;
+
+      if (iconKey === "youtube") {
+        ctx.beginPath();
+        ctx.roundRect(62, 82, 132, 92, 22);
+        ctx.fillStyle = accentHex;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(112, 104);
+        ctx.lineTo(156, 128);
+        ctx.lineTo(112, 152);
+        ctx.closePath();
+        ctx.fillStyle = "#040b0a";
+        ctx.fill();
+      } else if (iconKey === "instagram") {
+        ctx.lineWidth = 12;
+        ctx.strokeStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(70, 70, 116, 116, 30);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(128, 128, 28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(162, 94, 8, 0, Math.PI * 2);
+        ctx.fillStyle = accentHex;
+        ctx.fill();
+      } else if (iconKey === "email") {
+        ctx.lineWidth = 11;
+        ctx.strokeRect(58, 78, 140, 100);
+        ctx.beginPath();
+        ctx.moveTo(58, 82);
+        ctx.lineTo(128, 134);
+        ctx.lineTo(198, 82);
+        ctx.stroke();
+      } else if (iconKey === "twitch") {
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(72, 64, 112, 108);
+        ctx.fillStyle = "#05100e";
+        ctx.fillRect(108, 92, 14, 38);
+        ctx.fillRect(142, 92, 14, 38);
+        ctx.fillStyle = accentHex;
+        ctx.beginPath();
+        ctx.moveTo(96, 172);
+        ctx.lineTo(96, 198);
+        ctx.lineTo(124, 172);
+        ctx.fill();
+      } else {
+        const glyph = ICON_GLYPHS[iconKey] || (label || "↗").slice(0, 2).toUpperCase();
+        ctx.font = `700 ${glyph.length > 1 ? 82 : 108}px "DM Sans", Arial, sans-serif`;
+        ctx.fillText(glyph, 128, 132);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function initThree() {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch {
+        return false;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.9, 10.5);
+
+      // Studio lighting + mint rim
+      const amb = new THREE.AmbientLight(0xd8fff5, 0.65);
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(3, 8, 6);
+      const rim = new THREE.PointLight(0x00ffc2, 5.5, 22);
+      rim.position.set(0, 1.5, -2.5);
+      const fill = new THREE.PointLight(0x01735f, 3.0, 20);
+      fill.position.set(-5, -1, 4);
+      scene.add(amb, key, rim, fill);
+
+      // Glossy dark reflective floor
+      const floorGeo = new THREE.PlaneGeometry(46, 46);
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x020807,
+        roughness: 0.24,
+        metalness: 0.78
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -2.25;
+      scene.add(floor);
+
+      // Subtle floor ring accent
+      const ringGeo = new THREE.RingGeometry(2.65, 2.71, 96);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x00ffc2, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = -2.23;
+      scene.add(ring);
+
+      // Central signature slanted `/` frosted glass monument (awards.nk.studio nod)
+      const slashGeo = new THREE.BoxGeometry(0.42, 3.3, 0.42);
+      const slashMat = new THREE.MeshPhysicalMaterial({
+        color: 0x072b24,
+        emissive: 0x00ffc2,
+        emissiveIntensity: 0.28,
+        roughness: 0.14,
+        metalness: 0.35,
+        transmission: 0.35,
+        transparent: true,
+        opacity: 0.88
+      });
+      centerMonument = new THREE.Mesh(slashGeo, slashMat);
+      centerMonument.rotation.z = -0.32;
+      centerMonument.position.set(0, -0.35, -0.6);
+      const edgeGeo = new THREE.EdgesGeometry(slashGeo);
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0x00ffc2, transparent: true, opacity: 0.75 });
+      centerMonument.add(new THREE.LineSegments(edgeGeo, edgeMat));
+      scene.add(centerMonument);
+
+      // Drifting mint/white light flecks
+      const pCount = 95;
+      const pos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 18;
+        pos[i * 3 + 1] = Math.random() * 9 - 2.1;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 12 - 1;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0x00ffc2, size: 0.085, transparent: true, opacity: 0.65 });
+      particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      iconsGroup = new THREE.Group();
+      scene.add(iconsGroup);
+
+      window.addEventListener("resize", onResize);
+      window.addEventListener("pointermove", onPointerMove);
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+      });
+      window.addEventListener("pointerup", () => { isDragging = false; });
+      canvas.addEventListener("click", onCanvasClick);
+
+      animate();
+      return true;
+    }
+
+    const BG_ICONS = [
+      { icon: "instagram", color: "#ff5ea2", title: "Instagram" },
+      { icon: "youtube", color: "#ff3b5c", title: "YouTube" },
+      { icon: "facebook", color: "#4f9dff", title: "Facebook" },
+      { icon: "twitch", color: "#a970ff", title: "Twitch" },
+      { icon: "tiktok", color: "#25f4ee", title: "TikTok" },
+      { icon: "email", color: "#00ffc2", title: "Email" }
+    ];
+
+    function rebuild3DIcons() {
+      if (!iconsGroup) return;
+      if (iconMeshes.length === BG_ICONS.length) return;
+      while (iconsGroup.children.length) {
+        const child = iconsGroup.children.pop();
+        child.geometry?.dispose?.();
+      }
+      iconMeshes = [];
+
+      const count = BG_ICONS.length;
+      const radiusX = 4.2;
+      const radiusZ = 2.6;
+
+      BG_ICONS.forEach((item, idx) => {
+        const accentHex = item.color;
+        const tex = makeIconTexture(item.icon, accentHex, item.title);
+        const sideMat = new THREE.MeshStandardMaterial({
+          color: 0x061512,
+          emissive: new THREE.Color(accentHex),
+          emissiveIntensity: 0.18,
+          roughness: 0.28,
+          metalness: 0.72
+        });
+        const faceMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.22,
+          metalness: 0.35,
+          emissive: new THREE.Color(accentHex),
+          emissiveIntensity: 0.14
+        });
+        const geo = new THREE.BoxGeometry(1.04, 1.04, 0.22);
+        const mesh = new THREE.Mesh(geo, [sideMat, sideMat, sideMat, sideMat, faceMat, faceMat]);
+
+        const angle = (idx / count) * Math.PI * 2 + 0.35;
+        mesh.userData = {
+          baseAngle: angle,
+          radiusX,
+          radiusZ,
+          bobOffset: idx * 1.15
+        };
+        iconsGroup.add(mesh);
+        iconMeshes.push(mesh);
+      });
+    }
+
+    function onResize() {
+      if (!renderer || !camera) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onPointerMove(e) {
+      pointerPx.x = e.clientX;
+      pointerPx.y = e.clientY;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      mouseNorm.x = pointer.x;
+      mouseNorm.y = pointer.y;
+
+      atmosphere.style.transform = `translate3d(${mouseNorm.x * -14}px, ${mouseNorm.y * 10}px, 0) scale(1.04)`;
+
+      if (isDragging) {
+        dragOffset += (e.clientX - dragStartX) * 0.005;
+        dragStartX = e.clientX;
+      }
+    }
+
+    function onCanvasClick() {
+      if (!hoveredMesh) return;
+      const lnk = hoveredMesh.userData.link;
+      if (!lnk) return;
+      trackClick(lnk.id);
+      const url = safeUrl(lnk.url);
+      if (url.startsWith("mailto:")) window.location.href = url;
+      else window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const isStage = document.body.dataset.layout === "stage";
+
+      // Gentle camera parallax
+      camera.position.x += (mouseNorm.x * 0.9 - camera.position.x) * 0.04;
+      camera.position.y += ((isStage ? 0.85 : 1.4) + mouseNorm.y * 0.45 - camera.position.y) * 0.04;
+      camera.lookAt(0, isStage ? -0.35 : -0.1, 0);
+
+      if (centerMonument) {
+        centerMonument.rotation.y = Math.sin(t * 0.35) * 0.35 + dragOffset * 0.4;
+        centerMonument.position.y = -0.35 + Math.sin(t * 0.9) * 0.08;
+        centerMonument.visible = isStage;
+      }
+
+      if (particles) {
+        particles.rotation.y = t * 0.025;
+        particles.position.y = Math.sin(t * 0.3) * 0.2;
+      }
+
+      iconMeshes.forEach((m) => {
+        const d = m.userData;
+        const speed = hoveredMesh === m ? 0.02 : 0.14;
+        const a = d.baseAngle + t * speed + dragOffset;
+        const spread = isStage ? 1 : 1.35;
+        const x = Math.cos(a) * d.radiusX * spread;
+        const z = Math.sin(a) * d.radiusZ * spread - (isStage ? 0.2 : 2.2);
+        const y = (isStage ? -0.55 : -0.2) + Math.sin(t * 1.1 + d.bobOffset) * 0.24 + (Math.sin(a) < 0 ? 0.35 : -0.15);
+
+        m.position.set(x, y, z);
+        m.lookAt(camera.position.x * 0.5, camera.position.y * 0.3, camera.position.z);
+
+        const targetScale = hoveredMesh === m ? 1.18 : 1.0;
+        const s = m.scale.x + (targetScale - m.scale.x) * 0.12;
+        m.scale.set(s, s, s);
+      });
+
+      // Subtle ambient atmosphere only (no hover-tag overlay needed)
+      renderer.render(scene, camera);
+    }
+
+    function render(data) {
+      currentData = data || FALLBACK_DATA;
+      const layout = currentData.layout && currentData.layout !== "stage" ? currentData.layout : "grid";
+      document.body.dataset.layout = layout;
+
+      if (currentData.accent) {
+        document.documentElement.style.setProperty("--g", currentData.accent);
+      }
+
+      const profile = currentData.profile || FALLBACK_DATA.profile;
+      document.getElementById("profileName").textContent = profile.name || "Urso Albo";
+      document.getElementById("profileHandle").textContent = profile.handle || "@ursoalbo";
+      document.getElementById("profileBio").textContent = profile.bio || "";
+      document.title = `${profile.name || "Urso Albo"} (${profile.handle || "@ursoalbo"}) | Links`;
+
+      const avatarImg = document.getElementById("avatarImg");
+      if (profile.avatar) avatarImg.src = profile.avatar;
+
+      const footerLink = document.getElementById("footerLink");
+      if (profile.footerUrl) footerLink.href = safeUrl(profile.footerUrl);
+      if (profile.footerText) footerLink.textContent = profile.footerText;
+
+      // Direct email above links
+      const emailDirect = document.getElementById("emailDirect");
+      if (emailDirect) {
+        const emailAddr = profile.email || "info@ursomedia.gr";
+        emailDirect.textContent = emailAddr;
+        emailDirect.href = emailAddr.startsWith("mailto:") ? emailAddr : `mailto:${emailAddr}`;
+      }
+
+      // Links
+      const activeLinks = (currentData.links || []).filter((l) => l.enabled !== false);
+      const linksStage = document.getElementById("linksStage");
+      linksStage.innerHTML = "";
+      activeLinks.forEach((lnk) => {
+        linksStage.appendChild(buildLinkElement(lnk));
+      });
+
+      // Permanent background 3D icons (Instagram, YouTube, Facebook, Twitch, TikTok, Email)
+      rebuild3DIcons();
+    }
+
+    // Share button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url: window.location.href });
+        else {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Link copied");
+        }
+      } catch {}
+    });
+
+    // Live preview messages from local editor
+    window.addEventListener("message", (event) => {
+      if (event.data && event.data.type === "URSO_PREVIEW_DATA" && event.data.payload) {
+        render(event.data.payload);
+      }
+    });
+
+    // Initialize WebGL + hydrate data
+    initThree();
+    render(FALLBACK_DATA);
+    fetch("./links.json?v=" + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => { if (json) render(json); })
+      .catch(() => {});
+  </script>
+</body>
+</html>
