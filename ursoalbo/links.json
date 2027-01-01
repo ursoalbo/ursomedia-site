@@ -1,0 +1,105 @@
+{
+  "layout": "grid",
+  "accent": "#00ffc2",
+  "counterNamespace": "ursoalbo-ursomedia",
+  "profile": {
+    "name": "Urso Albo",
+    "handle": "@ursoalbo",
+    "bio": "ΕΛΑ ΠΟΥ ΕΙΣΑΙ!",
+    "avatar": "https://cdn.beacons.ai/user_content/G7GOj4k37da95nMt3Lm7ac8GCFu2/profile_ursoalbo.png?q=1725059124.8948088",
+    "footerText": "ursomedia.gr",
+    "footerUrl": "https://ursomedia.gr/"
+  },
+  "socials": [
+    {
+      "id": "soc-email",
+      "platform": "email",
+      "label": "Email",
+      "url": "mailto:info@ursomedia.gr"
+    },
+    {
+      "id": "soc-ig",
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/urso_albo/"
+    },
+    {
+      "id": "soc-tt",
+      "platform": "tiktok",
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@urso_albo"
+    }
+  ],
+  "links": [
+    {
+      "id": "lnk-logitech",
+      "title": "Δες όλη τη σειρά MX της Logitech",
+      "subtitle": "Featured · Public.gr",
+      "url": "https://www.public.gr/search?bucketId=logitech-mx-offers&facetFilters=%5B%5B%22seller:Public%22%5D%5D&ob=bestSeller",
+      "icon": "logitech",
+      "color": "#00d4ff",
+      "featured": true,
+      "enabled": true
+    },
+    {
+      "id": "lnk-youtube",
+      "title": "YouTube",
+      "subtitle": "@urso_albo",
+      "url": "https://www.youtube.com/@urso_albo",
+      "icon": "youtube",
+      "color": "#ff3b5c",
+      "featured": false,
+      "enabled": true
+    },
+    {
+      "id": "lnk-twitch",
+      "title": "Twitch",
+      "subtitle": "Live streams",
+      "url": "https://www.twitch.tv/urso_albo",
+      "icon": "twitch",
+      "color": "#a970ff",
+      "featured": false,
+      "enabled": true
+    },
+    {
+      "id": "lnk-facebook",
+      "title": "Facebook",
+      "subtitle": "ursoalb0",
+      "url": "https://www.facebook.com/ursoalb0",
+      "icon": "facebook",
+      "color": "#4f9dff",
+      "featured": false,
+      "enabled": true
+    },
+    {
+      "id": "lnk-instagram",
+      "title": "Instagram",
+      "subtitle": "@urso_albo",
+      "url": "https://www.instagram.com/urso_albo/",
+      "icon": "instagram",
+      "color": "#ff5ea2",
+      "featured": false,
+      "enabled": true
+    },
+    {
+      "id": "lnk-tiktok",
+      "title": "TikTok",
+      "subtitle": "@urso_albo",
+      "url": "https://www.tiktok.com/@urso_albo",
+      "icon": "tiktok",
+      "color": "#25f4ee",
+      "featured": false,
+      "enabled": true
+    },
+    {
+      "id": "lnk-email",
+      "title": "E-Mail",
+      "subtitle": "info@ursomedia.gr",
+      "url": "mailto:info@ursomedia.gr",
+      "icon": "email",
+      "color": "#00ffc2",
+      "featured": false,
+      "enabled": true
+    }
+  ]
+}
